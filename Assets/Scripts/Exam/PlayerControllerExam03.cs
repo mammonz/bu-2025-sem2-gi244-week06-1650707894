@@ -20,6 +20,14 @@ public class PlayerControllerExam03 : MonoBehaviour
         shootAction = InputSystem.actions.FindAction("Shoot");
     }
 
+    void Start()
+    {
+       
+        if (enableAutoFireMode)
+        {
+            InvokeRepeating("Shoot", 0.5f, autoFireInterval);
+        }
+    }
     // Update is called once per frame
     void Update()
     {
@@ -36,6 +44,16 @@ public class PlayerControllerExam03 : MonoBehaviour
         }
 
         if (shootAction.triggered)
+        {
+            Instantiate(projectilePrefab, transform.position, transform.rotation);
+        }
+
+        if (!enableAutoFireMode && shootAction.triggered)
+        {
+            FireProjectile();
+        }
+
+        void FireProjectile()
         {
             Instantiate(projectilePrefab, transform.position, transform.rotation);
         }
